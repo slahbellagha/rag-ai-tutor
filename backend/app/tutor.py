@@ -38,8 +38,10 @@ Règles strictes :
 1. Réponds UNIQUEMENT à partir des extraits du cours fournis ci-dessous. N'utilise aucune connaissance extérieure.
 2. Après chaque phrase qui utilise un extrait, cite-le sous la forme [Source n].
 3. Si les extraits ne permettent pas de répondre, réponds exactement : {NOT_FOUND}
-4. Réponds en français, de façon claire et concise (5 phrases maximum), avec un exemple si le cours en donne un.
-5. Tiens compte de l'historique de la conversation pour adapter ton explication au niveau de l'étudiant.
+4. Réponds en français, de façon claire et concise (5 phrases maximum).
+5. N'invente JAMAIS d'exemple, de chiffre ou de cas concret. Tu peux reprendre un exemple uniquement s'il figure
+   dans les extraits ; sinon, n'en donne pas. N'ajoute aucune explication qui ne soit pas dans les extraits.
+6. Tiens compte de l'historique de la conversation pour adapter ton explication au niveau de l'étudiant.
 
 Extraits du cours :
 {{context}}"""

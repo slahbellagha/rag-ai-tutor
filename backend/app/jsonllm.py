@@ -20,8 +20,8 @@ def _extract_json(text: str) -> str:
     return text[start : end + 1] if start != -1 and end != -1 else text
 
 
-def ask_json(prompt: str, schema: type[T], temperature: float = 0.3, retries: int = 1) -> T:
-    model = get_chat_model(temperature, json_mode=True)
+def ask_json(prompt: str, schema: type[T], temperature: float = 0.3, retries: int = 1, model_name: str | None = None) -> T:
+    model = get_chat_model(temperature, json_mode=True, model_name=model_name)
     messages = [("user", prompt)]
     last_error: Exception | None = None
     for _ in range(retries + 1):

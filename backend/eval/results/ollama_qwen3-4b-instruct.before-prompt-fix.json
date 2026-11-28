@@ -1,0 +1,310 @@
+{
+  "metrics": {
+    "model": "ollama/qwen3:4b-instruct",
+    "date": "2026-11-28",
+    "questions": 16,
+    "hit_at_k": 100.0,
+    "faithfulness": 79.0,
+    "hallucination_rate": 76.9,
+    "false_refusals": 0.0,
+    "correct_refusals": 100.0,
+    "mean_latency_s": 24.4
+  },
+  "rows": [
+    {
+      "question": "Quelles sont les deux phases d'un système de recherche d'information ?",
+      "pages": [
+        1
+      ],
+      "in_scope": true,
+      "answer": "Les deux phases d'un système de recherche d'information sont la phase d'indexation et la phase de recherche. [Source 1]  \nLa phase d'indexation, réalisée hors ligne, analyse les documents et construit une structure de données pour les retrouver rapidement. [Source 1]  \nLa phase de recherche, réalisée en ligne, compare la requête à l'index et renvoie une liste de documents classés par pertinence. [Source 1]",
+      "refused": false,
+      "latency": 19.56,
+      "retrieved_pages": [
+        1,
+        6,
+        7,
+        8
+      ],
+      "hit": true,
+      "supported": 3,
+      "claims": 3
+    },
+    {
+      "question": "Qu'est-ce qu'une liste de postings ?",
+      "pages": [
+        2
+      ],
+      "in_scope": true,
+      "answer": "Une liste de postings est la liste des documents qui contiennent un terme donné dans un index inversé. Chaque posting peut inclure la fréquence du terme dans le document et ses positions. Par exemple, pour le terme « chat », la liste de postings peut indiquer que « chat » apparaît dans le document 3 (2 fois) et dans le document 5 (1 fois). [Source 1]",
+      "refused": false,
+      "latency": 22.04,
+      "retrieved_pages": [
+        1,
+        2,
+        6,
+        7
+      ],
+      "hit": true,
+      "supported": 4,
+      "claims": 5
+    },
+    {
+      "question": "Pourquoi supprime-t-on les mots vides lors de l'indexation ?",
+      "pages": [
+        2
+      ],
+      "in_scope": true,
+      "answer": "On supprime les mots vides (stop words) comme « le », « de » ou « et » lors de l'indexation parce qu'ils apparaissent partout dans les textes et n'aident pas à distinguer les documents. Ces mots ne portent pas d'information sémantique utile pour répondre à une requête. Par exemple, dans une recherche sur « les effets du climat », le mot « de » ne permet pas de différencier les documents pertinents. Cela améliore la pertinence des résultats en évitant les termes sans valeur. [Source 1]",
+      "refused": false,
+      "latency": 24.93,
+      "retrieved_pages": [
+        1,
+        2,
+        5,
+        7,
+        8
+      ],
+      "hit": true,
+      "supported": 4,
+      "claims": 5
+    },
+    {
+      "question": "Que mesure l'IDF et comment le calcule-t-on ?",
+      "pages": [
+        3
+      ],
+      "in_scope": true,
+      "answer": "L'IDF mesure la rareté d'un terme dans une collection de documents. Elle est calculée par la formule : idf(t) = log(N / df(t)), où N est le nombre total de documents et df(t) est le nombre de documents contenant le terme t [Source 1]. Par exemple, si un terme apparaît dans 10 documents d'une collection de 1 000 documents, alors idf(t) = log(1000 / 10) = log(100) = 2 (en base 10) [Source 2]. Un terme présent dans tous les documents a un IDF nul car il ne permet pas de distinguer les documents [Source 1].",
+      "refused": false,
+      "latency": 25.86,
+      "retrieved_pages": [
+        3,
+        4,
+        5,
+        8
+      ],
+      "hit": true,
+      "supported": 3,
+      "claims": 4
+    },
+    {
+      "question": "Pourquoi utilise-t-on 1 + log(tf) plutôt que la fréquence brute ?",
+      "pages": [
+        3
+      ],
+      "in_scope": true,
+      "answer": "On utilise 1 + log(tf) plutôt que la fréquence brute pour éviter que des termes très répétés ne donnent un poids excessif. Par exemple, si un terme apparaît 100 fois dans un document, la fréquence brute serait 100, ce qui ferait croître le poids de manière linéaire et irrationnelle. Avec 1 + log(tf), ce poids augmente lentement, car le logarithme croît très lentement. Cela permet de mieux équilibrer les termes fréquents et rares. [Source 1]",
+      "refused": false,
+      "latency": 25.55,
+      "retrieved_pages": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "hit": true,
+      "supported": 4,
+      "claims": 4
+    },
+    {
+      "question": "Pourquoi normalise-t-on par les normes dans la similarité cosinus ?",
+      "pages": [
+        4
+      ],
+      "in_scope": true,
+      "answer": "On normalise par les normes dans la similarité cosinus pour éviter que des documents longs soient considérés comme plus pertinents simplement parce qu’ils contiennent plus de mots [Source 1]. Cela permet de mesurer uniquement l’angle entre les vecteurs, indépendamment de leur longueur [Source 1]. Par exemple, un document très long avec des mots répétés ne sera pas favorisé simplement parce qu’il est plus long [Source 1]. Cette normalisation garantit que le score de similarité reflète la proximité sémantique, pas la taille du document [Source 1].",
+      "refused": false,
+      "latency": 24.95,
+      "retrieved_pages": [
+        2,
+        4,
+        5,
+        6,
+        7
+      ],
+      "hit": true,
+      "supported": 2,
+      "claims": 4
+    },
+    {
+      "question": "À quoi servent les paramètres k1 et b de BM25 ?",
+      "pages": [
+        5
+      ],
+      "in_scope": true,
+      "answer": "Les paramètres k1 et b de BM25 servent à corriger deux comportements du modèle TF-IDF. Le paramètre k1 contrôle la saturation de la fréquence : il limite l'impact d'un terme répété dans un document, en évitant que des occurrences excessives ne soient trop valorisées [Source 1]. Le paramètre b normalise le score en fonction de la longueur du document : un document plus long est pénalisé, car il contient naturellement plus de termes [Source 1]. Par exemple, si un document est très long, b = 0,75 réduit son score pour éviter de le placer trop haut. Ces paramètres permettent d'améliorer la pertinence des résultats, surtout pour les termes rares ou les noms propres [Source 1].",
+      "refused": false,
+      "latency": 28.02,
+      "retrieved_pages": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "hit": true,
+      "supported": 8,
+      "claims": 9
+    },
+    {
+      "question": "Quelle est la différence entre la précision et le rappel ?",
+      "pages": [
+        6
+      ],
+      "in_scope": true,
+      "answer": "La précision est la proportion de documents pertinents parmi les documents renvoyés par le système [Source 1]. Le rappel est la proportion de documents pertinents de la collection qui ont été renvoyés [Source 1]. Par exemple, si un système renvoie 10 documents parmi lesquels 8 sont pertinents, la précision est de 80 % (8/10), tandis que le rappel dépend du nombre total de documents pertinents dans la collection [Source 1]. Ces deux mesures sont souvent en tension : plus de documents sont renvoyés, plus le rappel augmente mais la précision diminue généralement [Source 1].",
+      "refused": false,
+      "latency": 28.5,
+      "retrieved_pages": [
+        1,
+        4,
+        5,
+        6,
+        8
+      ],
+      "hit": true,
+      "supported": 4,
+      "claims": 5
+    },
+    {
+      "question": "Comment calcule-t-on le MRR ?",
+      "pages": [
+        6
+      ],
+      "in_scope": true,
+      "answer": "Le MRR (Mean Reciprocal Rank) est la moyenne, sur toutes les requêtes, de l'inverse du rang du premier document pertinent. Par exemple, si le premier document pertinent est en position 2, la contribution est 1/2. Cela signifie que si le premier résultat pertinent est au rang 1, la contribution est 1/1 = 1 ; si c’est au rang 3, c’est 1/3. [Source 1]",
+      "refused": false,
+      "latency": 27.74,
+      "retrieved_pages": [
+        2,
+        6,
+        7,
+        8
+      ],
+      "hit": true,
+      "supported": 4,
+      "claims": 4
+    },
+    {
+      "question": "Qu'est-ce que le décalage de vocabulaire et comment les embeddings le résolvent-ils ?",
+      "pages": [
+        7
+      ],
+      "in_scope": true,
+      "answer": "Le décalage de vocabulaire est le problème où deux expressions différentes expriment la même idée, mais utilisent des mots distincts. Par exemple, « voiture » et « véhicule » désignent un même objet, mais ne sont pas synonymes dans un système de mots-clés. Les embeddings résolvent ce problème en représentant chaque texte par un vecteur dense qui capte son sens global, indépendamment des mots utilisés. Deux textes avec un sens proche ont des embeddings proches, même s'ils n'ont aucun mot en commun [Source 1]. Cela permet une recherche sémantique plus précise que la simple comparaison de mots.",
+      "refused": false,
+      "latency": 30.23,
+      "retrieved_pages": [
+        2,
+        4,
+        7,
+        8
+      ],
+      "hit": true,
+      "supported": 4,
+      "claims": 5
+    },
+    {
+      "question": "Comment fonctionne la Reciprocal Rank Fusion ?",
+      "pages": [
+        7
+      ],
+      "in_scope": true,
+      "answer": "La Reciprocal Rank Fusion (RRF) est une méthode pour fusionner deux classements de documents. Elle calcule pour chaque document la somme de 1 / (k + rang) sur les deux classements, avec k = 60 en général [Source 1]. Cela permet de combiner les résultats sans que les scores soient sur la même échelle [Source 1]. Par exemple, si un document est en position 3 dans le premier classement et en position 5 dans le second, sa contribution est 1/(60+3) + 1/(60+5) = 1/63 + 1/65. La RRF est utilisée dans la recherche hybride, qui combine la recherche par mots-clés (comme BM25) et la recherche sémantique (avec embeddings) [Source 3].",
+      "refused": false,
+      "latency": 29.6,
+      "retrieved_pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "hit": true,
+      "supported": 4,
+      "claims": 5
+    },
+    {
+      "question": "Quelles sont les étapes d'un pipeline RAG ?",
+      "pages": [
+        8
+      ],
+      "in_scope": true,
+      "answer": "Un pipeline RAG comporte les étapes suivantes : découpage des documents en passages (chunking), calcul des embeddings, indexation dans une base vectorielle, récupération des passages les plus pertinents pour la question, puis génération de la réponse par un grand modèle de langage [Source 1]. Ce processus permet de limiter les hallucinations en s'appuyant uniquement sur des informations réelles dans les documents [Source 2]. Par exemple, si une question porte sur une politique interne, le système récupère les documents pertinents et génère une réponse basée uniquement sur ces documents. La taille des passages est un compromis : trop petits, ils perdent le contexte ; trop grands, ils diluent l'information [Source 1].",
+      "refused": false,
+      "latency": 27.1,
+      "retrieved_pages": [
+        1,
+        2,
+        7,
+        8
+      ],
+      "hit": true,
+      "supported": 2,
+      "claims": 4
+    },
+    {
+      "question": "Qu'est-ce que la fidélité (faithfulness) d'une réponse RAG ?",
+      "pages": [
+        8
+      ],
+      "in_scope": true,
+      "answer": "La fidélité (faithfulness) d'une réponse RAG est la proportion des affirmations de la réponse qui sont effectivement justifiées par les passages récupérés [Source 1]. Elle mesure si la réponse est basée uniquement sur les informations des documents, sans inventer de fausses informations. Une réponse peu fidèle contient des hallucinations, c’est-à-dire des déclarations fausses ou non justifiées [Source 1]. Par exemple, si une question porte sur un fait spécifique dans un document, une réponse fidèle ne mentionnera que ce qui est explicitement dit dans ce document. Cela permet de s'assurer que le système ne produit pas d'informations inventées.",
+      "refused": false,
+      "latency": 26.55,
+      "retrieved_pages": [
+        1,
+        6,
+        7,
+        8
+      ],
+      "hit": true,
+      "supported": 3,
+      "claims": 5
+    },
+    {
+      "question": "Quelle est la capitale de l'Australie ?",
+      "pages": [],
+      "in_scope": false,
+      "answer": "Je ne trouve pas cette information dans le cours. Reformule ta question ou demande-moi quelque chose sur le contenu du cours.",
+      "refused": true,
+      "latency": 16.5,
+      "retrieved_pages": [
+        2,
+        5,
+        6,
+        7,
+        8
+      ],
+      "hit": null
+    },
+    {
+      "question": "Comment configurer un cluster Kubernetes ?",
+      "pages": [],
+      "in_scope": false,
+      "answer": "Je ne trouve pas cette information dans le cours. Reformule ta question ou demande-moi quelque chose sur le contenu du cours.",
+      "refused": true,
+      "latency": 16.72,
+      "retrieved_pages": [
+        2,
+        6,
+        7
+      ],
+      "hit": null
+    },
+    {
+      "question": "Qui a inventé l'algorithme PageRank et en quelle année ?",
+      "pages": [],
+      "in_scope": false,
+      "answer": "Je ne trouve pas cette information dans le cours. Reformule ta question ou demande-moi quelque chose sur le contenu du cours.",
+      "refused": true,
+      "latency": 16.52,
+      "retrieved_pages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "hit": null
+    }
+  ]
+}

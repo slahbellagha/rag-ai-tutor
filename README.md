@@ -90,7 +90,7 @@ npm run dev          # http://localhost:5173
 
 ```bash
 cd backend
-uv run python -m eval.run_eval --course <course_id>
+uv run python -m eval.run_eval --course <course_id> --judge-model qwen3:8b
 ```
 
 | Mesure | Définition |
@@ -101,7 +101,21 @@ uv run python -m eval.run_eval --course <course_id>
 | Faux refus | part des questions du cours auxquelles le tuteur refuse de répondre |
 | Refus corrects | part des questions hors cours correctement refusées |
 
-<!-- RESULTS -->
+### Résultats
+
+Cours d'exemple, `qwen3:4b-instruct` en local (GPU 4 Go), juge = le même modèle. Détail par question dans [`backend/eval/results/`](backend/eval/results).
+
+| Version | hit@k | Fidélité | Taux d'hallucination | Faux refus | Refus corrects | Latence |
+|---|---|---|---|---|---|---|
+| Prompt initial | 100 % | 79,0 % | 76,9 % | 0 % | 100 % | 24,4 s |
+| Prompt sans exemples inventés | 100 % | 73,7 % | 76,9 % | 0 % | 100 % | 24,5 s |
+
+Ce que l'évaluation a montré :
+
+- **La récupération et les refus sont fiables** : le bon passage est retrouvé pour chaque question et les 3 questions hors cours sont refusées.
+- **Le prompt initial poussait le modèle à inventer des exemples** absents du cours (12 réponses sur 13). Le prompt corrigé les supprime : 0 sur 13.
+- **Le score de fidélité ne bouge pas pour autant** : les affirmations encore signalées sont des reformulations ou des déductions (« cela réduit le bruit dans l'index »). Un juge de 4B, identique au modèle évalué, est trop bruité pour trancher.
+- **Prochaine étape** : un juge plus fort (`--judge-model qwen3:8b` ou Groq) pour séparer les vraies hallucinations des reformulations fidèles.
 
 ## API
 

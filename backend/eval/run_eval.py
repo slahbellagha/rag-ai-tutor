@@ -55,9 +55,9 @@ Réponds uniquement avec ce JSON :
 {{"claims": [{{"claim": "...", "supported": true}}]}}"""
 
 
-def judge(answer: str, hits: list[dict]) -> tuple[int, int]:
+def judge(answer: str, hits: list[dict], judge_model: str | None = None) -> tuple[int, int]:
     context = format_context([Hit(**h) for h in hits])
-    result = ask_json(JUDGE_PROMPT.format(context=context, answer=answer), Judgement, temperature=0)
+    result = ask_json(JUDGE_PROMPT.format(context=context, answer=answer), Judgement, temperature=0, model_name=judge_model)
     return sum(c.supported for c in result.claims), len(result.claims)
 
 
@@ -65,6 +65,11 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--course", required=True)
     parser.add_argument("--questions", default=str(HERE / "questions.json"))
+    parser.add_argument(
+        "--judge-model",
+        default=None,
+        help="Model that judges faithfulness (same provider). Prefer one stronger than the tutor, e.g. qwen3:8b",
+    )
     args = parser.parse_args()
 
     questions = json.loads(Path(args.questions).read_text(encoding="utf-8"))
@@ -77,7 +82,7 @@ def main() -> None:
         row["retrieved_pages"] = sorted({h["page"] for h in r["context"]})
         row["hit"] = bool(set(q["pages"]) & set(row["retrieved_pages"])) if q["in_scope"] else None
         if not r["refused"]:
-            row["supported"], row["claims"] = judge(r["answer"], r["context"])
+            row["supported"], row["claims"] = judge(r["answer"], r["context"], args.judge_model)
         rows.append(row)
         print(f"[{i}/{len(questions)}] {'REFUS' if r['refused'] else 'OK   '} {latency:5.1f}s  {q['question']}", flush=True)
 
@@ -88,6 +93,7 @@ def main() -> None:
 
     metrics = {
         "model": model_label(),
+        "judge": args.judge_model or model_label(),
         "date": date.today().isoformat(),
         "questions": len(rows),
         "hit_at_k": pct(sum(r["hit"] for r in in_scope), len(in_scope)),

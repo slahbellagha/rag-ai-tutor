@@ -12,8 +12,11 @@ from .config import settings
 _THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL)
 
 
-def get_chat_model(temperature: float = 0.2, json_mode: bool = False) -> BaseChatModel:
-    """Return the configured chat model. json_mode forces the model to emit a single JSON object."""
+def get_chat_model(temperature: float = 0.2, json_mode: bool = False, model_name: str | None = None) -> BaseChatModel:
+    """Return the configured chat model. json_mode forces the model to emit a single JSON object.
+
+    model_name overrides the configured model of the same provider (used to pick a stronger evaluation judge).
+    """
     provider = settings.llm_provider.lower()
     if provider == "groq":
         if not settings.groq_api_key:
@@ -22,7 +25,7 @@ def get_chat_model(temperature: float = 0.2, json_mode: bool = False) -> BaseCha
 
         kwargs = {"model_kwargs": {"response_format": {"type": "json_object"}}} if json_mode else {}
         return ChatGroq(
-            model=settings.groq_model,
+            model=model_name or settings.groq_model,
             api_key=settings.groq_api_key,
             temperature=temperature,
             max_tokens=1024,
@@ -33,7 +36,7 @@ def get_chat_model(temperature: float = 0.2, json_mode: bool = False) -> BaseCha
 
         # reasoning=False turns off the "thinking" phase of reasoning models such as qwen3
         return ChatOllama(
-            model=settings.ollama_model,
+            model=model_name or settings.ollama_model,
             base_url=settings.ollama_base_url,
             temperature=temperature,
             reasoning=False,
