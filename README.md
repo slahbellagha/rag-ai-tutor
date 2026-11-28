@@ -116,6 +116,15 @@ Documentation interactive : http://localhost:8000/docs
 
 FastAPI · LangChain · LangGraph · Chroma · BM25 (rank-bm25) · Ollama (bge-m3, Qwen3) · Groq · React 19 · Vite · Docker
 
+## Auteurs
+
+Projet réalisé en binôme :
+
+- **Slah Eddine Bellagha** — [@slahbellagha](https://github.com/slahbellagha)
+- **Youssef** — [@YoussefBhh](https://github.com/YoussefBhh)
+
+Le détail des contributions est visible dans l'historique Git et les pull requests. Voir [CONTRIBUTING.md](CONTRIBUTING.md) pour le mode de travail.
+
 ## Pistes d'amélioration
 
 - Difficulté adaptative par IRT (modèle de Rasch) à partir des résultats aux QCM
