@@ -1,5 +1,7 @@
 # Tuteur IA basé sur le RAG
 
+[![tests](https://github.com/slahbellagha/rag-ai-tutor/actions/workflows/tests.yml/badge.svg)](https://github.com/slahbellagha/rag-ai-tutor/actions/workflows/tests.yml)
+
 Un tuteur virtuel qui répond **uniquement à partir du contenu exact d'un cours**, cite les pages utilisées, refuse de répondre quand l'information n'est pas dans le cours, génère des **QCM calibrés sur la taxonomie de Bloom** et **corrige des réponses courtes** avec un feedback détaillé. La qualité est **mesurée** : fidélité, taux d'hallucination, refus corrects.
 
 > An AI tutor grounded in course material: hybrid retrieval (BM25 + embeddings), a LangGraph agent with per-student memory, Bloom-calibrated quiz generation, short-answer grading, and an evaluation harness that measures faithfulness and hallucination rate. Runs fully offline with Ollama, or on a hosted LLM (Groq) with one setting.
@@ -19,14 +21,16 @@ Un tuteur virtuel qui répond **uniquement à partir du contenu exact d'un cours
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph Ingestion
+        direction LR
         PDF[Cours PDF] --> Split[Découpage<br/>pages → passages]
         Split --> Emb[Embeddings bge-m3]
         Emb --> Chroma[(Chroma)]
         Split --> BM25[(Index BM25)]
     end
     subgraph Tuteur [Agent LangGraph]
+        direction LR
         Q[Question] --> Condense[Réécriture<br/>avec l'historique]
         Condense --> Retrieve[Récupération hybride<br/>BM25 + dense, fusion RRF]
         Retrieve --> Generate[Réponse ancrée<br/>+ citations ou refus]

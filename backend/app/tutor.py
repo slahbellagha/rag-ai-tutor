@@ -104,7 +104,13 @@ def generate(state: TutorState) -> TutorState:
         {"n": n, "page": hits[n - 1].page, "excerpt": hits[n - 1].text[:300], "chunk_id": hits[n - 1].chunk_id}
         for n in cited
     ]
-    return {"answer": answer, "sources": sources, "refused": False, "messages": [AIMessage(answer)]}
+    # Sources are stored on the message itself so the conversation history keeps its citations
+    return {
+        "answer": answer,
+        "sources": sources,
+        "refused": False,
+        "messages": [AIMessage(answer, additional_kwargs={"sources": sources})],
+    }
 
 
 def _build_graph():
@@ -143,7 +149,15 @@ def history(course_id: str, student_id: str) -> list[dict]:
     config = {"configurable": {"thread_id": f"{student_id}:{course_id}"}}
     snap = graph.get_state(config)
     msgs = snap.values.get("messages", []) if snap and snap.values else []
-    return [{"role": "student" if isinstance(m, HumanMessage) else "tutor", "content": m.content} for m in msgs]
+    return [
+        {
+            "role": "student" if isinstance(m, HumanMessage) else "tutor",
+            "content": m.content,
+            "sources": m.additional_kwargs.get("sources", []),
+            "refused": m.content == REFUSAL_TEXT,
+        }
+        for m in msgs
+    ]
 
 
 def reset(course_id: str, student_id: str) -> None:

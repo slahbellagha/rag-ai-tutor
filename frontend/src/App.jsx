@@ -122,7 +122,7 @@ function Tutor({ courseId, onError }) {
   useEffect(() => {
     api
       .history(courseId, STUDENT_ID)
-      .then((h) => setMessages(h.map((m) => ({ role: m.role, content: m.content }))))
+      .then(setMessages)
       .catch(() => {});
   }, [courseId]);
 

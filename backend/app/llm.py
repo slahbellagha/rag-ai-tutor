@@ -21,7 +21,13 @@ def get_chat_model(temperature: float = 0.2, json_mode: bool = False) -> BaseCha
         from langchain_groq import ChatGroq
 
         kwargs = {"model_kwargs": {"response_format": {"type": "json_object"}}} if json_mode else {}
-        return ChatGroq(model=settings.groq_model, api_key=settings.groq_api_key, temperature=temperature, **kwargs)
+        return ChatGroq(
+            model=settings.groq_model,
+            api_key=settings.groq_api_key,
+            temperature=temperature,
+            max_tokens=1024,
+            **kwargs,
+        )
     if provider == "ollama":
         from langchain_ollama import ChatOllama
 
@@ -32,6 +38,7 @@ def get_chat_model(temperature: float = 0.2, json_mode: bool = False) -> BaseCha
             temperature=temperature,
             reasoning=False,
             num_ctx=settings.ollama_num_ctx,
+            num_predict=1024,  # small models in JSON mode can otherwise ramble until the context is full
             **({"format": "json"} if json_mode else {}),
         )
     raise ValueError(f"Unknown LLM_PROVIDER: {settings.llm_provider}")
