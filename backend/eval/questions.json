@@ -1,0 +1,18 @@
+[
+  {"question": "Quelles sont les deux phases d'un système de recherche d'information ?", "pages": [1], "in_scope": true},
+  {"question": "Qu'est-ce qu'une liste de postings ?", "pages": [2], "in_scope": true},
+  {"question": "Pourquoi supprime-t-on les mots vides lors de l'indexation ?", "pages": [2], "in_scope": true},
+  {"question": "Que mesure l'IDF et comment le calcule-t-on ?", "pages": [3], "in_scope": true},
+  {"question": "Pourquoi utilise-t-on 1 + log(tf) plutôt que la fréquence brute ?", "pages": [3], "in_scope": true},
+  {"question": "Pourquoi normalise-t-on par les normes dans la similarité cosinus ?", "pages": [4], "in_scope": true},
+  {"question": "À quoi servent les paramètres k1 et b de BM25 ?", "pages": [5], "in_scope": true},
+  {"question": "Quelle est la différence entre la précision et le rappel ?", "pages": [6], "in_scope": true},
+  {"question": "Comment calcule-t-on le MRR ?", "pages": [6], "in_scope": true},
+  {"question": "Qu'est-ce que le décalage de vocabulaire et comment les embeddings le résolvent-ils ?", "pages": [7], "in_scope": true},
+  {"question": "Comment fonctionne la Reciprocal Rank Fusion ?", "pages": [7], "in_scope": true},
+  {"question": "Quelles sont les étapes d'un pipeline RAG ?", "pages": [8], "in_scope": true},
+  {"question": "Qu'est-ce que la fidélité (faithfulness) d'une réponse RAG ?", "pages": [8], "in_scope": true},
+  {"question": "Quelle est la capitale de l'Australie ?", "pages": [], "in_scope": false},
+  {"question": "Comment configurer un cluster Kubernetes ?", "pages": [], "in_scope": false},
+  {"question": "Qui a inventé l'algorithme PageRank et en quelle année ?", "pages": [], "in_scope": false}
+]
